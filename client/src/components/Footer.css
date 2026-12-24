@@ -1,0 +1,133 @@
+.bdy-footer {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 2.8rem 1.25rem 2.4rem;
+  background: linear-gradient(135deg, #a56bd2 0%, #c776b8 55%, #df7db5 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  text-align: center;
+  color: #ffffff;
+  font-family: "Georgia", "Times New Roman", serif;
+}
+
+.footer-glow {
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  height: 120px;
+  border-radius: 50%;
+  background: rgba(255, 190, 225, 0.45);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.footer-content {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.footer-wish {
+  margin: 0;
+  font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+  font-weight: 700;
+  text-shadow: 0 2px 10px rgba(90, 22, 80, 0.28);
+}
+
+.footer-panda {
+  display: inline-block;
+  margin-left: 4px;
+}
+
+.footer-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 220px;
+  margin: 0.15rem 0;
+}
+
+.footer-divider span {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.footer-credit {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: clamp(0.95rem, 2.3vw, 1.1rem);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.96);
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+}
+
+.footer-credit strong {
+  color: #fff3b0;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.inline-heart {
+  display: inline-block;
+  animation: footerBeat 1.5s ease-in-out infinite;
+}
+
+.footer-subtext {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.back-to-top-btn {
+  margin-top: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.22s ease, transform 0.22s ease;
+}
+
+.back-to-top-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+@keyframes footerBeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.22); }
+  45% { transform: scale(1); }
+  65% { transform: scale(1.15); }
+}
+
+@media (max-width: 520px) {
+  .bdy-footer {
+    padding: 2.2rem 1rem 2rem;
+  }
+}

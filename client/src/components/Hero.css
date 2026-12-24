@@ -1,0 +1,482 @@
+.hero-section {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, #c776b8, #d47cb5, #b96ec9, #a56bd2, #df7db5);
+  background-size: 300% 300%;
+  animation: gradientFlow 12s ease infinite;
+  font-family: "Georgia", "Times New Roman", serif;
+}
+
+/* Soft Blurred Bokeh Glows */
+.bokeh {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(45px);
+  pointer-events: none;
+  opacity: 0.45;
+  animation: floatBokeh 9s ease-in-out infinite alternate;
+}
+
+.bokeh-1 {
+  width: 280px;
+  height: 280px;
+  background: #ff7cc3;
+  bottom: -60px;
+  left: -40px;
+}
+
+.bokeh-2 {
+  width: 240px;
+  height: 240px;
+  background: #ffb3e6;
+  top: -30px;
+  left: 42%;
+  animation-delay: 1.5s;
+}
+
+.bokeh-3 {
+  width: 260px;
+  height: 260px;
+  background: #8f63e0;
+  bottom: -70px;
+  right: 12%;
+  animation-delay: 2.5s;
+}
+
+/* Falling Layer (Emojis, Flowers & Confetti scrolling downward) */
+.falling-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.falling-emoji {
+  position: absolute;
+  top: -60px;
+  opacity: 0.92;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.16));
+  animation-name: fallDown;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.falling-confetti {
+  position: absolute;
+  top: -30px;
+  border-radius: 2px;
+  opacity: 0.8;
+  animation-name: fallConfetti;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.sparkle-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff8d4;
+  box-shadow: 0 0 10px 3px rgba(255, 240, 175, 0.9);
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+/* Tilted Date Badge (Top-Right) */
+.hero-date-card {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  z-index: 5;
+  width: 140px;
+  padding: 15px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(78, 22, 86, 0.25);
+  transform: rotate(5deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #ffffff;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.date-month {
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  opacity: 0.92;
+}
+
+.date-day {
+  font-size: 2.3rem;
+  line-height: 1;
+  font-weight: 800;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.date-year {
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.date-pill {
+  margin-top: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+
+/* Main Content Layout (Desktop) */
+.hero-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1220px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.hero-center-stack {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* Frosted Glass Title Card */
+.hero-glass-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 2.5rem 2.2rem;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 45px rgba(72, 19, 82, 0.22);
+  text-align: center;
+}
+
+.hero-title {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  line-height: 1.25;
+  font-weight: 700;
+  text-shadow: 0 3px 14px rgba(107, 25, 92, 0.35);
+}
+
+.heart-emoji {
+  display: inline-block;
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+/* Circular Photo Frames */
+/* Circular Photo Frames */
+.hero-photo-ring {
+  width: 255px;
+  height: 255px;
+  border-radius: 50%;
+  padding: 7px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 180, 224, 0.6));
+  box-shadow: 0 14px 35px rgba(68, 17, 79, 0.32);
+  flex-shrink: 0;
+}
+
+.hero-photo-left {
+  margin-top: 120px;
+}
+
+.hero-photo-center {
+  width: 235px;
+  height: 235px;
+}
+
+.hero-photo-right {
+  margin-top: 130px;
+}
+
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* Play Song Pill Button (Bottom-Right) */
+.play-song-btn {
+  position: absolute;
+  bottom: 22px;
+  right: 26px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.2s ease;
+  animation: pulseBtn 2.6s ease-in-out infinite;
+}
+
+.play-song-btn:hover {
+  background: rgba(255, 255, 255, 0.34);
+  transform: translateY(-2px);
+}
+
+.play-song-btn.playing {
+  background: rgba(255, 105, 180, 0.52);
+  box-shadow: 0 0 20px rgba(255, 105, 180, 0.65);
+}
+
+/* Animations */
+@keyframes fallDown {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateY(55vh) translateX(18px) rotate(18deg);
+  }
+  92% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(115vh) translateX(-14px) rotate(36deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fallConfetti {
+  0% {
+    transform: translateY(-8vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(52vh) translateX(-20px) rotate(180deg);
+  }
+  90% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(112vh) translateX(16px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.35); }
+}
+
+@keyframes floatBokeh {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+  100% { transform: translate(28px, -22px) scale(1.18); opacity: 0.6; }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.22); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.15); }
+}
+
+@keyframes pulseBtn {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.3); }
+  50% { box-shadow: 0 0 16px 4px rgba(255, 182, 224, 0.45); }
+}
+
+/* ===================================================
+   MOBILE & TABLET DEMO LAYOUT (No Overlap)
+   =================================================== */
+@media (max-width: 900px) {
+  .hero-section {
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 1.15rem 1rem 5.5rem;
+    gap: 1.1rem;
+  }
+
+  /* Put date card in normal flow above the title card */
+  .hero-date-card {
+    position: relative;
+    top: auto;
+    right: auto;
+    align-self: flex-end;
+    margin-bottom: 0.25rem;
+    width: 102px;
+    padding: 10px 8px;
+    border-radius: 16px;
+    gap: 3px;
+  }
+
+  .date-month {
+    font-size: 0.7rem;
+  }
+
+  .date-day {
+    font-size: 1.7rem;
+  }
+
+  .date-year {
+    font-size: 0.72rem;
+  }
+
+  .date-pill {
+    font-size: 0.52rem;
+    padding: 3px 8px;
+  }
+
+  .hero-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    max-width: 440px;
+  }
+
+  .hero-center-stack {
+    display: contents;
+  }
+
+  .hero-glass-card {
+    order: 1;
+    width: 100%;
+    padding: 1.6rem 1.2rem;
+    border-radius: 22px;
+    margin-bottom: 0.4rem;
+  }
+
+  .hero-title {
+    font-size: clamp(1.5rem, 6vw, 2.15rem);
+    line-height: 1.28;
+  }
+
+   .hero-photo-ring {
+    width: 188px;
+    height: 188px;
+    padding: 5px;
+    margin-top: 0;
+  }
+
+  /* Playful staggered diagonal placement like the demo */
+  .hero-photo-left {
+    order: 2;
+    align-self: flex-end;
+    margin-right: 6%;
+  }
+
+  .hero-photo-center {
+    order: 3;
+    width: 162px;
+    height: 162px;
+    align-self: flex-start;
+    margin-left: 6%;
+    margin-top: -22px;
+  }
+
+  .hero-photo-right {
+    order: 4;
+    width: 160px;
+    height: 160px;
+    align-self: flex-end;
+    margin-right: 8%;
+    margin-top: -22px;
+  }
+
+
+  /* Bottom-right Play/Pause Song pill with safe spacing */
+  .play-song-btn {
+    bottom: 20px;
+    right: 18px;
+    padding: 9px 18px;
+    font-size: 0.85rem;
+  }
+}
+
+/* Smaller phones like iPhone SE */
+@media (max-width: 420px) {
+  .hero-section {
+    padding: 1rem 0.9rem 5.2rem;
+    gap: 0.9rem;
+  }
+
+  .hero-date-card {
+    width: 92px;
+    padding: 8px 6px;
+    margin-bottom: 0.15rem;
+  }
+
+  .date-day {
+    font-size: 1.5rem;
+  }
+
+  .hero-glass-card {
+    padding: 1.35rem 1rem;
+  }
+
+  .hero-photo-ring,
+  .hero-photo-center,
+  .hero-photo-right {
+    width: 118px;
+    height: 118px;
+    padding: 4px;
+  }
+
+  .hero-photo-left {
+    margin-right: 8%;
+  }
+
+  .hero-photo-center {
+    margin-left: 8%;
+    margin-top: -16px;
+  }
+
+  .hero-photo-right {
+    margin-right: 8%;
+    margin-top: -16px;
+  }
+}

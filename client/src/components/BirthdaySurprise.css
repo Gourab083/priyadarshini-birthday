@@ -1,0 +1,240 @@
+.surprise-section {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.25rem;
+  background: linear-gradient(135deg, #f9eef7 0%, #f5e6f4 45%, #f0e4f7 100%);
+  font-family: "Georgia", "Times New Roman", serif;
+}
+
+/* Soft Blurred Bokeh Glows */
+.surprise-bokeh {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(45px);
+  pointer-events: none;
+  opacity: 0.55;
+  animation: surpriseBokehFloat 8s ease-in-out infinite alternate;
+}
+
+.s-bokeh-1 {
+  width: 240px;
+  height: 240px;
+  background: #ffd1e0;
+  bottom: -40px;
+  left: -30px;
+}
+
+.s-bokeh-2 {
+  width: 210px;
+  height: 210px;
+  background: #f5d0fe;
+  top: -30px;
+  left: 22%;
+  animation-delay: 1.5s;
+}
+
+.s-bokeh-3 {
+  width: 240px;
+  height: 240px;
+  background: #ffe0cc;
+  top: 20%;
+  right: -40px;
+  animation-delay: 2.5s;
+}
+
+/* Falling Layer (Cakes, Emojis & Confetti flowing from above) */
+.surprise-falling-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.surprise-falling-emoji {
+  position: absolute;
+  top: -60px;
+  opacity: 0.9;
+  filter: drop-shadow(0 3px 6px rgba(130, 60, 110, 0.16));
+  animation-name: surpriseFallDown;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.surprise-falling-confetti {
+  position: absolute;
+  top: -30px;
+  border-radius: 3px;
+  opacity: 0.72;
+  animation-name: surpriseFallConfetti;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+/* Frosted White Card */
+.surprise-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 560px;
+  padding: 3.4rem 2.25rem;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 22px 55px rgba(130, 88, 128, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.surprise-gift-icon {
+  font-size: 4.5rem;
+  line-height: 1;
+  margin-bottom: 1.3rem;
+  filter: drop-shadow(0 10px 18px rgba(255, 77, 141, 0.25));
+  user-select: none;
+}
+
+.surprise-title {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.9rem, 4.5vw, 2.75rem);
+  font-weight: 700;
+  color: #8f4c84;
+  letter-spacing: 0.01em;
+}
+
+.surprise-subtitle {
+  margin: 0 0 2.1rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: clamp(0.96rem, 2.2vw, 1.12rem);
+  color: #7d6b7c;
+  line-height: 1.5;
+}
+
+/* Single Pink Pill Button */
+.open-gift-btn {
+  padding: 1.05rem 2.75rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff5f9a 0%, #ff3d81 100%);
+  color: #ffffff;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 12px 26px rgba(255, 61, 129, 0.36);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  animation: giftBtnPulse 2.4s ease-in-out infinite;
+}
+
+.open-gift-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 16px 34px rgba(255, 61, 129, 0.48);
+}
+
+.open-gift-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.open-gift-btn.is-opened {
+  background: linear-gradient(135deg, #ff70a6 0%, #ff4788 100%);
+}
+
+/* Animations */
+@keyframes surpriseFallDown {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.92;
+  }
+  50% {
+    transform: translateY(55vh) translateX(18px) rotate(16deg);
+  }
+  92% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translateY(115vh) translateX(-14px) rotate(32deg);
+    opacity: 0;
+  }
+}
+
+@keyframes surpriseFallConfetti {
+  0% {
+    transform: translateY(-8vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(52vh) translateX(-16px) rotate(180deg);
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(112vh) translateX(14px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes surpriseBokehFloat {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(24px, -18px) scale(1.15);
+  }
+}
+
+@keyframes giftBtnPulse {
+  0%, 100% {
+    box-shadow: 0 12px 26px rgba(255, 61, 129, 0.36);
+  }
+  50% {
+    box-shadow: 0 14px 36px rgba(255, 61, 129, 0.58);
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 520px) {
+  .surprise-section {
+    padding: 2rem 1rem;
+  }
+
+  .surprise-card {
+    padding: 2.5rem 1.4rem;
+    border-radius: 20px;
+  }
+
+  .surprise-gift-icon {
+    font-size: 3.7rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .surprise-subtitle {
+    margin-bottom: 1.75rem;
+  }
+
+  .open-gift-btn {
+    width: 100%;
+    max-width: 240px;
+    padding: 0.95rem 2rem;
+    font-size: 0.98rem;
+  }
+}

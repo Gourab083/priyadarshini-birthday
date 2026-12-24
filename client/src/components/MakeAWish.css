@@ -1,0 +1,504 @@
+.wish-section {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.25rem;
+  background: linear-gradient(135deg, #b86ec9, #cf79b8, #e28bbd, #a56bd2, #df7db5);
+  background-size: 300% 300%;
+  animation: wishGradientFlow 12s ease infinite;
+  font-family: "Georgia", "Times New Roman", serif;
+}
+
+/* Animated Bokeh Glows */
+.wish-bokeh {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(50px);
+  pointer-events: none;
+  opacity: 0.45;
+  animation: wishBokehDrift 8s ease-in-out infinite alternate;
+}
+
+.w-bokeh-1 {
+  width: 280px;
+  height: 280px;
+  background: #ff99c8;
+  top: -60px;
+  left: -50px;
+}
+
+.w-bokeh-2 {
+  width: 260px;
+  height: 260px;
+  background: #9163e0;
+  bottom: -60px;
+  right: -40px;
+  animation-delay: 1.5s;
+}
+
+.w-bokeh-3 {
+  width: 220px;
+  height: 220px;
+  background: #ffd6a5;
+  top: 45%;
+  left: 55%;
+  opacity: 0.28;
+  animation-delay: 2.5s;
+}
+
+/* Continuous Falling Layer */
+.wish-falling-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.wish-falling-emoji {
+  position: absolute;
+  top: -50px;
+  opacity: 0.88;
+  filter: drop-shadow(0 2px 6px rgba(80, 20, 70, 0.2));
+  animation-name: wishFallDown;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.wish-falling-confetti {
+  position: absolute;
+  top: -30px;
+  width: 11px;
+  height: 5px;
+  border-radius: 2px;
+  opacity: 0.78;
+  animation-name: wishFallConfetti;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+/* Floating Accents */
+.wish-floating-star {
+  position: absolute;
+  font-size: 1.55rem;
+  opacity: 0.75;
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+}
+
+.star-1 { top: 14%; left: 10%; }
+.star-2 { top: 20%; right: 12%; }
+.star-3 { bottom: 18%; left: 14%; }
+.star-4 { bottom: 16%; right: 10%; }
+
+/* Frosted Glass Card with Subtle Glow */
+.wish-card {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 600px;
+  padding: 2.8rem 2rem 2.6rem;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1.5px solid rgba(255, 255, 255, 0.44);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 22px 55px rgba(72, 19, 82, 0.24);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #ffffff;
+  transition: box-shadow 0.45s ease;
+}
+
+.wish-card.is-celebrating {
+  box-shadow:
+    0 22px 55px rgba(72, 19, 82, 0.28),
+    0 0 42px rgba(255, 209, 102, 0.42);
+}
+
+.wish-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 0.75rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.wish-title {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.75rem, 4.4vw, 2.55rem);
+  line-height: 1.2;
+  font-weight: 700;
+  text-shadow: 0 3px 12px rgba(96, 22, 82, 0.32);
+}
+
+.wish-subtitle {
+  margin: 0 0 2rem;
+  max-width: 440px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: clamp(0.92rem, 2.1vw, 1.05rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+/* Cake Stage */
+.cake-stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.cake-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 12px;
+}
+
+/* Warm Candlelight Aura */
+.cake-candle-aura {
+  position: absolute;
+  top: -18px;
+  width: 210px;
+  height: 105px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 225, 125, 0.55) 0%, rgba(255, 183, 3, 0.18) 50%, transparent 72%);
+  filter: blur(12px);
+  pointer-events: none;
+  animation: auraPulse 1.6s ease-in-out infinite alternate;
+  z-index: 1;
+}
+
+/* Candles */
+.candles-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: -2px;
+  z-index: 3;
+}
+
+.candle-btn {
+  position: relative;
+  background: transparent;
+  border: none;
+  padding: 0 2px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+
+.candle-btn:hover:not(.is-out) {
+  transform: translateY(-3px) scale(1.06);
+}
+
+.candle-flame {
+  position: relative;
+  width: 15px;
+  height: 24px;
+  border-radius: 50% 50% 45% 45%;
+  background: radial-gradient(circle at 50% 70%, #fff7b2 0%, #ffb703 52%, #ff5c00 100%);
+  box-shadow: 0 0 16px 5px rgba(255, 196, 61, 0.82);
+  animation: flicker 0.5s ease-in-out infinite alternate;
+  transform-origin: bottom center;
+  margin-bottom: 2px;
+}
+
+.flame-core {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  opacity: 0.92;
+}
+
+.candle-smoke {
+  width: 10px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.85), transparent 72%);
+  animation: riseSmoke 1.4s ease-out forwards;
+  margin-bottom: 6px;
+}
+
+.candle-wick {
+  width: 2px;
+  height: 6px;
+  background: #3d2c3a;
+  border-radius: 2px;
+}
+
+.candle-stick {
+  width: 12px;
+  height: 38px;
+  border-radius: 4px 4px 2px 2px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
+}
+
+/* Cake Tiers */
+.cake-tier {
+  position: relative;
+  border-radius: 14px 14px 8px 8px;
+  box-shadow: 0 10px 22px rgba(96, 22, 82, 0.22);
+  overflow: hidden;
+}
+
+.cake-top {
+  width: 170px;
+  height: 58px;
+  background: linear-gradient(180deg, #ff99c8 0%, #f76ca7 100%);
+  z-index: 2;
+}
+
+.cake-icing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  border-radius: 14px 14px 6px 6px;
+  background: #fff4f8;
+}
+
+.cake-drip {
+  position: absolute;
+  top: 12px;
+  width: 18px;
+  background: #fff4f8;
+  border-radius: 0 0 10px 10px;
+}
+
+.drip-1 { left: 16px; height: 18px; }
+.drip-2 { left: 52px; height: 24px; }
+.drip-3 { right: 50px; height: 16px; }
+.drip-4 { right: 16px; height: 22px; }
+
+.cake-bottom {
+  width: 230px;
+  height: 76px;
+  margin-top: -6px;
+  background: linear-gradient(180deg, #f3a6d4 0%, #e06db5 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.cake-bottom-icing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 16px;
+  border-radius: 10px 10px 6px 6px;
+  background: #ffe8f3;
+}
+
+.cake-tag {
+  margin-top: 10px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: #c93b70;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(130, 30, 90, 0.22);
+}
+
+.cake-tag.pulse-tag {
+  animation: tagCelebrate 0.9s ease-in-out infinite alternate;
+  box-shadow: 0 0 18px rgba(255, 209, 102, 0.8);
+}
+
+.cake-plate {
+  width: 270px;
+  height: 16px;
+  margin-top: -2px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff 0%, #f1d9ea 100%);
+  box-shadow: 0 12px 24px rgba(68, 17, 79, 0.28);
+}
+
+/* Action Button */
+.wish-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.wish-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.95rem 2.2rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff5f9a 0%, #ff3d81 100%);
+  color: #ffffff;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow: 0 12px 26px rgba(255, 61, 129, 0.38);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  animation: wishBtnPulse 2.4s ease-in-out infinite;
+}
+
+.wish-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 16px 32px rgba(255, 61, 129, 0.5);
+}
+
+.relight-btn {
+  background: rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 10px 22px rgba(72, 19, 82, 0.22);
+  animation: none;
+}
+
+/* Keyframes */
+@keyframes wishGradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes wishBokehDrift {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(26px, -20px) scale(1.16); }
+}
+
+@keyframes wishFallDown {
+  0% {
+    transform: translateY(-8vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  8% { opacity: 0.9; }
+  50% {
+    transform: translateY(55vh) translateX(16px) rotate(18deg);
+  }
+  92% { opacity: 0.9; }
+  100% {
+    transform: translateY(115vh) translateX(-14px) rotate(36deg);
+    opacity: 0;
+  }
+}
+
+@keyframes wishFallConfetti {
+  0% {
+    transform: translateY(-6vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 0.85; }
+  50% {
+    transform: translateY(52vh) translateX(-18px) rotate(180deg);
+  }
+  90% { opacity: 0.85; }
+  100% {
+    transform: translateY(112vh) translateX(14px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes auraPulse {
+  0% { transform: scale(0.92); opacity: 0.55; }
+  100% { transform: scale(1.12); opacity: 0.9; }
+}
+
+@keyframes flicker {
+  0% {
+    transform: scale(1) rotate(-3deg);
+    opacity: 0.94;
+  }
+  100% {
+    transform: scale(1.1, 0.92) rotate(3deg);
+    opacity: 1;
+  }
+}
+
+@keyframes riseSmoke {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-28px) scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes tagCelebrate {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.12); }
+}
+
+@keyframes wishBtnPulse {
+  0%, 100% { box-shadow: 0 12px 26px rgba(255, 61, 129, 0.38); }
+  50% { box-shadow: 0 14px 36px rgba(255, 61, 129, 0.58); }
+}
+
+/* Mobile Responsive */
+@media (max-width: 520px) {
+  .wish-section {
+    padding: 2.25rem 1rem;
+  }
+
+  .wish-card {
+    padding: 2.1rem 1.25rem 2rem;
+    border-radius: 22px;
+  }
+
+  .candles-row {
+    gap: 10px;
+  }
+
+  .cake-top {
+    width: 150px;
+    height: 52px;
+  }
+
+  .cake-bottom {
+    width: 205px;
+    height: 68px;
+  }
+
+  .cake-plate {
+    width: 240px;
+  }
+
+  .wish-btn {
+    width: 100%;
+    max-width: 240px;
+    justify-content: center;
+  }
+}
