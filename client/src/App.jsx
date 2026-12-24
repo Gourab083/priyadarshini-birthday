@@ -1,4 +1,5 @@
 import { useState } from "react";
+import CurtainIntro from "./components/CurtainIntro";
 import Hero from "./components/Hero";
 import BirthdaySurprise from "./components/BirthdaySurprise";
 import GiftModal from "./components/GiftModal";
@@ -12,6 +13,7 @@ function App() {
 
   return (
     <main className="app">
+      <CurtainIntro />
       <Hero />
       <BirthdaySurprise onOpenGift={() => setIsGiftOpen(true)} />
       <MakeAWish />

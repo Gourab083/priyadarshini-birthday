@@ -1,0 +1,189 @@
+.curtain-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100vw;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.curtain-intro.is-opening {
+  pointer-events: none;
+}
+
+/* Left & Right Curtain Panels */
+.curtain-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background: linear-gradient(135deg, #8e3b88 0%, #b858b2 45%, #d66db0 100%);
+  box-shadow: inset 0 0 80px rgba(64, 15, 68, 0.45);
+  transition: transform 1.65s cubic-bezier(0.77, 0, 0.175, 1);
+  will-change: transform;
+}
+
+/* Soft vertical curtain folds texture */
+.curtain-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.08) 0px,
+    rgba(255, 255, 255, 0.08) 18px,
+    rgba(65, 14, 72, 0.14) 36px,
+    rgba(255, 255, 255, 0.04) 54px
+  );
+  pointer-events: none;
+}
+
+.curtain-left {
+  left: 0;
+  transform: translateX(0);
+}
+
+.curtain-right {
+  right: 0;
+  transform: translateX(0);
+}
+
+/* Slide both panels slowly outward */
+.curtain-intro.is-opening .curtain-left {
+  transform: translateX(-102%);
+}
+
+.curtain-intro.is-opening .curtain-right {
+  transform: translateX(102%);
+}
+
+/* Glowing Seam Down the Middle */
+.curtain-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 230, 175, 0.2),
+    rgba(255, 240, 200, 0.9),
+    rgba(255, 180, 224, 0.85),
+    rgba(255, 230, 175, 0.2)
+  );
+  box-shadow: 0 0 18px rgba(255, 215, 160, 0.75);
+}
+
+.edge-right {
+  right: 0;
+}
+
+.edge-left {
+  left: 0;
+}
+
+/* Center Frosted Overlay Content */
+.curtain-center {
+  position: relative;
+  z-index: 2;
+  padding: 2.2rem 1.8rem;
+  margin: 0 1rem;
+  width: 100%;
+  max-width: 380px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 22px 55px rgba(56, 12, 64, 0.38);
+  text-align: center;
+  color: #ffffff;
+  font-family: "Georgia", "Times New Roman", serif;
+  transition: opacity 0.45s ease, transform 0.55s ease;
+}
+
+.curtain-intro.is-opening .curtain-center {
+  opacity: 0;
+  transform: scale(0.88);
+}
+
+.curtain-eyebrow {
+  margin: 0 0 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.curtain-title {
+  margin: 0 0 1.6rem;
+  font-size: clamp(1.7rem, 6vw, 2.25rem);
+  line-height: 1.28;
+  font-weight: 700;
+  text-shadow: 0 3px 14px rgba(80, 15, 72, 0.38);
+}
+
+.curtain-open-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0.95rem 2.2rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff5f9a 0%, #ff3d81 100%);
+  color: #ffffff;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(255, 61, 129, 0.45);
+  animation: curtainPulse 2s ease-in-out infinite;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.curtain-open-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 16px 34px rgba(255, 61, 129, 0.55);
+}
+
+.curtain-hint {
+  margin: 1rem 0 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+@keyframes curtainPulse {
+  0%, 100% {
+    box-shadow: 0 12px 28px rgba(255, 61, 129, 0.45);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 14px 36px rgba(255, 130, 185, 0.7);
+    transform: scale(1.04);
+  }
+}
+
+@media (max-width: 480px) {
+  .curtain-center {
+    padding: 1.8rem 1.35rem;
+    max-width: 310px;
+  }
+
+  .curtain-open-btn {
+    width: 100%;
+    padding: 0.9rem 1.5rem;
+  }
+}
