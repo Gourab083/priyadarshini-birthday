@@ -268,7 +268,7 @@ export default function Hero() {
             <h1 className="hero-title">
               HAPPY BIRTHDAY TO YOU,
               <br />
-              Priyadarshini! <BR> #Panda</BR> <span className="heart-emoji">❤️</span>
+              Priyadarshini! <br> #Panda</br> <span className="heart-emoji">❤️</span>
             </h1>
           </div>
 
