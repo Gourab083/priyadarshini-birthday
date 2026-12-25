@@ -128,7 +128,7 @@ export default function LoveLetter() {
           <h2 className="letter-heading">
             Happy Birthday My Panda,
             <br />
-            I Love You Mumma ❤️🐼💖
+            I Love You forever ❤️🐼💖
           </h2>
         </div>
 
