@@ -266,9 +266,9 @@ export default function Hero() {
         <div className="hero-center-stack">
           <div className="hero-glass-card">
             <h1 className="hero-title">
-              Happy 23rd Birthday,
+              HAPPY BIRTHDAY TO YOU,
               <br />
-              Priyadarshini! <span className="heart-emoji">❤️</span>
+              Priyadarshini! <BR> #Panda</BR> <span className="heart-emoji">❤️</span>
             </h1>
           </div>
 
