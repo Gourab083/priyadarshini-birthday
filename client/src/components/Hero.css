@@ -480,3 +480,108 @@
     margin-top: -16px;
   }
 }
+/* Styled Birthday Heading & # PANDA Badge */
+.hero-title-styled {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.hero-title-top {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: clamp(0.88rem, 2.2vw, 1.15rem);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #fff4fa;
+  text-shadow: 0 2px 10px rgba(107, 25, 92, 0.38);
+}
+
+.hero-name-highlight {
+  font-size: clamp(1.65rem, 3.8vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.18;
+  background: linear-gradient(90deg, #ffffff 0%, #fff3b0 50%, #ffffff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 12px rgba(107, 25, 92, 0.42));
+  animation: shimmerName 4s linear infinite;
+}
+
+/* Keep the red heart emoji visible (not clipped by gradient text) */
+.hero-name-highlight .heart-emoji {
+  -webkit-text-fill-color: initial;
+  filter: drop-shadow(0 2px 6px rgba(255, 61, 129, 0.5));
+}
+
+.hero-panda-badge {
+  margin-top: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.42rem 1.25rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 95, 154, 0.85), rgba(190, 90, 210, 0.85));
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 8px 22px rgba(90, 20, 82, 0.32),
+    0 0 18px rgba(255, 130, 195, 0.45);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: clamp(0.95rem, 2.4vw, 1.2rem);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+  animation: pandaBadgePop 2.4s ease-in-out infinite;
+}
+
+.panda-hash {
+  color: #fff3b0;
+  font-weight: 900;
+}
+
+.panda-icon {
+  display: inline-block;
+  margin-left: 2px;
+  animation: pandaWiggle 2.2s ease-in-out infinite;
+}
+
+@keyframes shimmerName {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes pandaBadgePop {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    box-shadow:
+      0 8px 22px rgba(90, 20, 82, 0.32),
+      0 0 18px rgba(255, 130, 195, 0.45);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow:
+      0 10px 26px rgba(90, 20, 82, 0.38),
+      0 0 26px rgba(255, 180, 224, 0.72);
+  }
+}
+
+@keyframes pandaWiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+
+/* Mobile tweak */
+@media (max-width: 420px) {
+  .hero-name-highlight {
+    font-size: clamp(1.35rem, 6.2vw, 1.75rem);
+  }
+
+  .hero-panda-badge {
+    padding: 0.36rem 1rem;
+    font-size: 0.9rem;
+  }
+}

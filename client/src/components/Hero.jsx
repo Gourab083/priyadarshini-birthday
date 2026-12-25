@@ -265,10 +265,15 @@ export default function Hero() {
         {/* Center Stack: Frosted Glass Card + Center Photo */}
         <div className="hero-center-stack">
           <div className="hero-glass-card">
-            <h1 className="hero-title">
-              HAPPY BIRTHDAY TO YOU,
-              <br />
-              Priyadarshini! <br> #Panda</br> <span className="heart-emoji">❤️</span>
+            <h1 className="hero-title hero-title-styled">
+              <span className="hero-title-top">HAPPY BIRTHDAY TO YOU</span>
+              <span className="hero-name-highlight">
+                PRIYADARSHINI <span className="heart-emoji">❤️</span>
+              </span>
+              <span className="hero-panda-badge">
+                <span className="panda-hash">#</span> PANDA{" "}
+                <span className="panda-icon" aria-hidden="true">🐼</span>
+              </span>
             </h1>
           </div>
 
